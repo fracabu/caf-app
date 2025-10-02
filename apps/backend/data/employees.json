@@ -1,0 +1,46 @@
+[
+  {
+    "id": "czmcargmhwiy611gjh8gduqg",
+    "companyId": "boty3ukixlfdcatp9fch0fyc",
+    "matricola": "A0123",
+    "cf": "RSSMRA80A01H501U",
+    "firstName": "Mario",
+    "lastName": "Rossi",
+    "level": "Quadro",
+    "costCenter": "AMM",
+    "email": "mario.rossi@acme.it"
+  },
+  {
+    "id": "nxpys1in6j6f9tohd1xvfbrb",
+    "companyId": "boty3ukixlfdcatp9fch0fyc",
+    "matricola": "A0456",
+    "cf": "VRDGPP85M15F205X",
+    "firstName": "Giuseppe",
+    "lastName": "Verdi",
+    "level": "Impiegato",
+    "costCenter": "PROD",
+    "email": "giuseppe.verdi@acme.it"
+  },
+  {
+    "id": "ifvirn2i9y8zlcjfve0u3pay",
+    "companyId": "sukxt2takj4xtud6vqcxw3qu",
+    "matricola": "B0001",
+    "cf": "BNCLRA90D45A662Y",
+    "firstName": "Laura",
+    "lastName": "Bianchi",
+    "level": "Dirigente",
+    "costCenter": "DIR",
+    "email": "laura.bianchi@beta.it"
+  },
+  {
+    "id": "w7em28cjgdqs8qf9xssj2vvb",
+    "companyId": "sukxt2takj4xtud6vqcxw3qu",
+    "matricola": "B0002",
+    "cf": "NREGNN88H10L219K",
+    "firstName": "Giovanni",
+    "lastName": "Neri",
+    "level": "Operaio",
+    "costCenter": "PROD",
+    "email": "giovanni.neri@beta.it"
+  }
+]

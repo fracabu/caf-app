@@ -1,0 +1,16 @@
+[
+  {
+    "id": "boty3ukixlfdcatp9fch0fyc",
+    "name": "ACME SRL",
+    "code": "ACME-SRL",
+    "vatNumber": "12345678901",
+    "pec": "acme@pec.it"
+  },
+  {
+    "id": "sukxt2takj4xtud6vqcxw3qu",
+    "name": "BETA SPA",
+    "code": "BETA-SPA",
+    "vatNumber": "09876543210",
+    "pec": "beta@pec.it"
+  }
+]

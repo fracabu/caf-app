@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: mvp-paghe-backend
+    env: node
+    buildCommand: "cd apps/backend && npm install && npm run build"
+    startCommand: "cd apps/backend && npm start"
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: STORAGE_BASE
+        value: ./storage
+      - key: DATA_BASE
+        value: ./data
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: mvp-paghe-frontend
+    env: static
+    buildCommand: "cd apps/frontend && npm install && npm run build"
+    staticPublishPath: "apps/frontend/dist"
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
