@@ -1,184 +1,137 @@
-# MVP Buste Paga - CAF
+<h1 align="center">CAF App</h1>
+<h3 align="center">Payroll Management MVP System</h3>
 
-Sistema MVP per la gestione delle buste paga con inserimento variabili mensili, esportazione CSV, caricamento e pubblicazione cedolini.
+<p align="center">
+  <em>Monthly variables, CSV export, payslip upload and publishing</em>
+</p>
 
-## Stack Tecnologico
+<p align="center">
+  <img src="https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=white" alt="Render" />
+</p>
 
-- **Frontend**: Vue 3 + Vite + Pinia + TailwindCSS
-- **Backend**: Node.js + Express + TypeScript
-- **Storage**: File-based (JSON + filesystem)
-- **Deploy**: Render
+<p align="center">
+  :gb: <a href="#english">English</a> | :it: <a href="#italiano">Italiano</a>
+</p>
 
-## Struttura del Progetto
+---
 
-```
-mvp-paghe/
-├── apps/
-│   ├── frontend/          # Vue 3 application
-│   └── backend/           # Express API server
-├── data/                  # JSON database files
-├── storage/              # PDF files and exports
-└── render.yaml           # Render deployment config
-```
+<a name="english"></a>
+## :gb: English
 
-## Setup Locale
+### Overview
 
-### Prerequisiti
+MVP system for payroll management with monthly variable entry, CSV export, payslip upload and publishing. Full-stack application with Vue 3 frontend and Node.js/Express backend.
 
-- Node.js 20+
-- npm o yarn
+### Features
 
-### Installazione
+- **Dashboard** - List all payruns, create periods, export CSV
+- **Variables Tab** - Enter/edit monthly variables per employee
+- **Payslips Tab** - Multi-upload PDF, publish with artifact generation
+- **Archive** - Search by company and period, download with read tracking
+- **Audit Log** - All critical operations logged
+
+### Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Frontend | Vue 3 + Vite + Pinia + TailwindCSS |
+| Backend | Node.js + Express + TypeScript |
+| Storage | File-based (JSON + filesystem) |
+| Deploy | Render |
+
+### Quick Start
 
 ```bash
-# Installa le dipendenze
+git clone https://github.com/fracabu/caf-app.git
+cd caf-app
 npm install
 
-# Installa le dipendenze dei workspace
 cd apps/backend && npm install
 cd ../frontend && npm install
-```
 
-### Configurazione
-
-Copia `.env.example` in `.env` e configura:
-
-```env
-PORT=3000
-FRONTEND_URL=http://localhost:5173
-STORAGE_BASE=./storage
-DATA_BASE=./data
-```
-
-### Avvio in Sviluppo
-
-```bash
-# Dalla root del progetto
+# Development
 npm run dev
-
-# Oppure separatamente:
-npm run dev:backend   # Porta 3000
-npm run dev:frontend  # Porta 5173
 ```
 
-L'applicazione sarà disponibile su `http://localhost:5173`
+Access at `http://localhost:5173`
 
-## Funzionalità Principali
+### API Endpoints
 
-### Dashboard
+| Endpoint | Description |
+|----------|-------------|
+| `POST /api/payruns` | Create payrun |
+| `GET /api/payruns/:id/export.csv` | Export CSV |
+| `POST /api/payruns/:id/payslips/upload` | Upload PDF |
+| `POST /api/payruns/:id/payslips/publish` | Publish payslips |
 
-- Elenco di tutti i payrun (periodi paga)
-- Creazione nuovo periodo
-- Navigazione al dettaglio payrun
-- Esportazione CSV
+---
 
-### Gestione Payrun
+<a name="italiano"></a>
+## :it: Italiano
 
-**Tab Variabili:**
-- Inserimento/modifica variabili mensili per dipendente
-- Voci supportate: ORE_BASE, ORE_STR_25, FERIE, PERMESSI, PREMIO, etc.
-- Cambio stato: bozza → revisione → approvato → pubblicato
+### Panoramica
 
-**Tab Cedolini:**
-- Upload multiplo PDF (formato: `MATRICOLA_YYYY-MM.pdf`)
-- Pubblicazione cedolini con generazione artefatti
+Sistema MVP per la gestione delle buste paga con inserimento variabili mensili, esportazione CSV, caricamento e pubblicazione cedolini. Applicazione full-stack con frontend Vue 3 e backend Node.js/Express.
 
-### Archivio Cedolini
+### Funzionalita
 
-- Ricerca per azienda e periodo
-- Download PDF con tracking lettura
-- Visualizzazione stato pubblicazione
+- **Dashboard** - Elenco payrun, creazione periodi, export CSV
+- **Tab Variabili** - Inserimento/modifica variabili mensili per dipendente
+- **Tab Cedolini** - Upload multiplo PDF, pubblicazione con generazione artefatti
+- **Archivio** - Ricerca per azienda e periodo, download con tracking lettura
+- **Audit Log** - Tutte le operazioni critiche registrate
 
-## API Endpoints
+### Stack Tecnologico
 
-### Payruns
+| Layer | Tecnologia |
+|-------|------------|
+| Frontend | Vue 3 + Vite + Pinia + TailwindCSS |
+| Backend | Node.js + Express + TypeScript |
+| Storage | File-based (JSON + filesystem) |
+| Deploy | Render |
 
-- `POST /api/payruns` - Crea nuovo payrun
-- `GET /api/payruns` - Lista payruns
-- `GET /api/payruns/:id` - Dettaglio payrun
-- `POST /api/payruns/:id/status` - Cambia stato
-
-### Variabili
-
-- `POST /api/payruns/:id/variables` - Upsert variabili
-
-### Export
-
-- `GET /api/payruns/:id/export.csv` - Esporta CSV
-
-### Cedolini
-
-- `POST /api/payruns/:id/payslips/upload` - Upload PDF
-- `POST /api/payruns/:id/payslips/publish` - Pubblica cedolini
-- `GET /api/payslips/:id/download` - Download PDF
-
-## Formato CSV Export
-
-```csv
-matricola;periodo;voce;quantita;importo;note
-A0123;2025-09;ORE_STR_25;10;0;straordinario feriale
-A0123;2025-09;FERIE;-8;0;ferie godute
-```
-
-- Encoding: UTF-8 con BOM
-- Separatore: `;`
-- Ordinamento: matricola ASC, voce ASC
-
-## Artefatti Pubblicazione
-
-Quando si pubblicano i cedolini, vengono generati:
-
-1. `payslips_manifest.csv` - Manifest CSV dei cedolini
-2. `payslips_manifest.json` - Manifest JSON
-3. `checksums.sha256` - Hash SHA-256 dei file
-4. `webhook_payload.json` - Payload webhook pronto all'uso
-
-## Build per Produzione
+### Avvio Rapido
 
 ```bash
-# Build completo
-npm run build
+git clone https://github.com/fracabu/caf-app.git
+cd caf-app
+npm install
 
-# Build singolo
-npm run build:backend
-npm run build:frontend
+cd apps/backend && npm install
+cd ../frontend && npm install
+
+# Sviluppo
+npm run dev
 ```
 
-## Deploy su Render
+Accedi su `http://localhost:5173`
 
-Il progetto include `render.yaml` configurato per il deploy automatico:
+### Endpoint API
 
-- **Backend**: Web service Node.js
-- **Frontend**: Static site
+| Endpoint | Descrizione |
+|----------|-------------|
+| `POST /api/payruns` | Crea payrun |
+| `GET /api/payruns/:id/export.csv` | Esporta CSV |
+| `POST /api/payruns/:id/payslips/upload` | Upload PDF |
+| `POST /api/payruns/:id/payslips/publish` | Pubblica cedolini |
 
-Variabili ambiente richieste su Render:
-- `STORAGE_BASE=./storage`
-- `DATA_BASE=./data`
-- `NODE_ENV=production`
+---
 
-## Seed Data
+## Requirements
 
-Al primo avvio, il backend crea automaticamente:
-- 2 aziende (ACME SRL, BETA SPA)
-- 4 dipendenti (2 per azienda)
-- 1 payrun di esempio (ACME, Settembre 2025)
+- Node.js 20+
 
-## Validazioni
-
-- Periodo: formato `YYYY-MM`
-- Voce: deve essere nell'elenco standard
-- Quantità: `>= 0` (eccetto FERIE/PERMESSI: `>= -200`)
-- Importo: `>= 0`
-- PDF filename: `MATRICOLA_YYYY-MM.pdf`
-
-## Audit Log
-
-Tutte le operazioni critiche vengono registrate in `audit.json`:
-- `CSV_EXPORTED`
-- `PDF_UPLOADED`
-- `PDF_PUBLISHED`
-- `PDF_DOWNLOADED`
-
-## Licenza
+## License
 
 MIT
+
+---
+
+<p align="center">
+  <a href="https://github.com/fracabu">
+    <img src="https://img.shields.io/badge/Made_by-fracabu-8B5CF6?style=flat-square" alt="Made by fracabu" />
+  </a>
+</p>
